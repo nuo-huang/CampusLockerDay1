@@ -5,36 +5,36 @@ int main() {
     bool occupied = false;
     std::string command;
 
-
-    //反复去显示菜单，遇到推出的命令或者输入流结束以后退出循环
+    // 反复显示菜单，遇到退出命令或输入流结束以后退出循环
     while (true) {
         std::cout << "1 Store / 2 Take / 3 Status / 0 Exit\n";
-        //获取控制台输入的内容
         if (!std::getline(std::cin, command)) {
             break;
         }
 
-        //进入到存件的流程
-        if (command == "1") {
+        if (command == "0") {
+            std::cout << "Bye\n";
+            break;
+        } else if (command == "1") {
             if (occupied) {
                 std::cout << "Rejected: already occupied\n";
-            }else {
+            } else {
                 occupied = true;
                 std::cout << "Stored\n";
             }
-        }else if (command == "2") {//取件流程
+        } else if (command == "2") {
             if (!occupied) {
                 std::cout << "Rejected: already free\n";
-            }else {
-                //取件完成释放格口
+            } else {
                 occupied = false;
                 std::cout << "Taken\n";
             }
-        }else if (command == "3") {
+        } else if (command == "3") {
             std::cout << (occupied ? "Occupied" : "Free") << '\n';
-        }else {
-            std::cout << "Unknown command" << '\n';
+        } else {
+            std::cout << "Unknown command\n";
         }
     }
+
     return 0;
 }
