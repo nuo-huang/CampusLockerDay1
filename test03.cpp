@@ -35,6 +35,6 @@ int main() {
         }else {
             std::cout << "Unknown command" << '\n';
         }
-        return 0;
     }
+    return 0;
 }
